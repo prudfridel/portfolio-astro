@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm audit --audit-level=high
+      - run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo --no-git
+      - run: docker run --rm -v "$PWD:/src" semgrep/semgrep semgrep --config p/security-audit --error --exclude node_modules --exclude dist --exclude .astro /src
+      - run: npm run test:cov
+      - run: npm run build

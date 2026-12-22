@@ -1,0 +1,23 @@
+---
+import type { Project } from '../data/projects';
+const { p, i = 0 } = Astro.props as { p: Project; i?: number };
+const phones = p.scene.phones ?? [];
+const cls = p.scene.facts ? 'facts' : p.scene.laptop ? 'has-laptop' : 'only-phones n' + phones.length;
+---
+<article class={`proj ${i % 2 ? 'rev' : ''}`} id={p.id}>
+  <div class="wrap pgrid">
+    <div class="ptext">
+      <span class="badge">{p.status}</span>
+      <h3>{p.n}</h3>
+      <p class="kind">{p.kind}</p>
+      {p.d.map(t => <p class="pd">{t}</p>)}
+      <div class="stack">{p.stack.map(x => <span>{x}</span>)}</div>
+      {p.link && <a class="plink" href={p.link.href} target="_blank" rel="noopener">{p.link.label} →</a>}
+    </div>
+    <div class={`scene tone-${p.tone} ${cls}`}>
+      {p.scene.facts && <div class="proj-card sm"><div class="proj-top"><div><small>PROJET · SEUL</small><h3>{p.n}</h3></div><span class="status done">En production</span></div><div class="rows">{p.scene.facts.map(([a, b]) => <div><span>{a}</span><span>{b}</span></div>)}</div></div>}
+      {p.scene.laptop && <div class="laptop"><div class="lid"><span class="cam"></span><img src={`/shots/${p.scene.laptop}.webp`} alt={`${p.n} sur ordinateur portable`} loading="lazy" width="1200" height="750" /></div><div class="base"><b class="keys"></b><i></i></div></div>}
+      {phones.map((s, k) => <div class={`phone ph${k}`}><div class="pbody"><img src={`/shots/${s}.webp`} alt={`${p.n}, écran ${k + 1}`} loading="lazy" width="390" height="844" /></div></div>)}
+    </div>
+  </div>
+</article>

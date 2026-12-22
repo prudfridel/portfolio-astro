@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectBlock from '../components/ProjectBlock.astro';
+import { projects } from '../data/projects';
+const wm = [
+  ['ALLO MECANO', 'Localisation de garages à proximité et mise en contact avec les garagistes en cas de panne.'],
+  ['TINWINLINWIN', 'Application de gestion financière personnelle.'],
+  ['Nomba', 'Fonctionnalité de mise à jour des numéros.'],
+  ['PISJ', 'Plateforme d’Information et de Signalisation Judiciaire : module de gestion des rôles et des droits d’accès.'],
+  ['GEST FERME', 'Gestion de ferme : module utilisateurs.'],
+];
+---
+<Base title="Réalisations, Prude Fridel Akakpovi" description="Réalisations de Prude Fridel Akakpovi : FlashCar, Electronic-Making et projets en poste chez WAOUH MONDE.">
+<header class="phead"><div class="wrap">
+  <p class="eyebrow">Réalisations</p>
+  <h1>Mes projets réalisés seul.</h1>
+  <p class="lead">Deux projets mis en production, de l’analyse du besoin à la mise en ligne.</p>
+</div></header>
+<section class="grp">
+  {projects.map((p, i) => <ProjectBlock p={p} i={i} />)}
+</section>
+<section class="alt"><div class="wrap">
+  <p class="eyebrow">Chez WAOUH MONDE</p>
+  <h2>Réalisations en poste.</h2>
+  <p class="lead" style="margin-top:14px">Projets d’entreprise sur lesquels je travaille depuis septembre 2024.</p>
+  <div class="skills">{wm.map(([t, v]) => <div class="sk"><h3>{t}</h3><p>{v}</p></div>)}</div>
+  <div class="edu" style="margin-top:40px"><h3>RAB TECH, stage de 2024</h3><p>Application mobile de test pour la location de voitures, pour apprendre Flutter et Ionic.</p></div>
+</div></section>
+<section class="final" id="contact">
+  <p class="eyebrow">Contact</p>
+  <h2>Un projet mobile ou web à lancer ?</h2>
+  <div class="cta"><a class="btn primary" href="mailto:prudefridel@gmail.com">prudefridel@gmail.com</a><a class="btn" href="tel:+2290162002082">(229) 01 62 00 20 82</a><a class="btn" href="/CV_AKAKPOVI_Prude_Fridel.pdf" download>Télécharger le CV</a></div>
+</section>
+</Base>

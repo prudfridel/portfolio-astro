@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectBlock from '../components/ProjectBlock.astro';
+import { jobs, skills, projects } from '../data/projects';
+const featured = projects.filter(p => ['flashcar', 'electronic'].includes(p.id));
+---
+<Base title="Prude Fridel Akakpovi, développeur mobile Flutter" description="Portfolio de Prude Fridel Akakpovi, développeur mobile et web : applications Flutter, API, paiements mobiles.">
+<header class="hero" id="top">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <p class="eyebrow">Développeur mobile · Bénin</p>
+    <h1 id="title" aria-label="Des apps mobiles qui marchent même sans réseau.">Des apps mobiles qui marchent même sans <code>réseau</code>.</h1>
+    <p class="lead">Flutter, API Laravel, paiement mobile et facturation e-MECeF. Je livre de l’analyse du besoin jusqu’à la mise en production.</p>
+    <div class="cta"><a class="btn primary" href="/realisations">Voir les réalisations</a><a class="btn" href="#contact">Écrire à Fridel</a></div>
+    <p class="proof">En poste chez WAOUH MONDE depuis septembre 2024</p>
+
+    <div class="stage">
+      <span class="chip c1">KkiaPay</span><span class="chip c2">FedaPay</span>
+      <span class="chip c3">e-MECeF</span><span class="chip c4">Flutter</span>
+      <div class="tilt" id="tilt">
+        <div class="proj-card">
+          <div class="proj-top"><div><small>PROJET 01 · SEUL</small><h3>FlashCar</h3></div><span class="status" id="status">Analyse</span></div>
+          <div class="rows">
+            <div><span>Application</span><span>Flutter</span></div>
+            <div><span>API</span><span>Laravel</span></div>
+            <div><span>Paiement</span><span>KkiaPay, FedaPay</span></div>
+            <div><span>Facturation</span><span>e-MECeF</span></div>
+          </div>
+          <div class="steps" id="steps">
+            <button class="step on">Analyse</button><button class="step">Développé</button><button class="step">Testé</button><button class="step">En production</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marq"><div class="track" id="track">
+  {[...['Flutter','Dart','Kotlin','Laravel','NestJS','Spring Boot','Next.js','TypeScript','React','PostgreSQL','SQLite','GitHub Actions','KkiaPay','FedaPay','Stripe','e-MECeF'], ...['Flutter','Dart','Kotlin','Laravel','NestJS','Spring Boot','Next.js','TypeScript','React','PostgreSQL','SQLite','GitHub Actions','KkiaPay','FedaPay','Stripe','e-MECeF']].map(s => <span>{s}</span>)}
+</div></div>
+
+<section id="apercu"><div class="wrap">
+  <p class="eyebrow">Réalisations</p>
+  <h2>Un aperçu de ce que j’ai livré.</h2>
+  <div class="cta"><a class="btn primary" href="/realisations">Toutes les réalisations</a></div>
+</div>
+  {featured.map((p, i) => <ProjectBlock p={p} i={i} />)}
+</section>
+
+<section id="experience" class="alt"><div class="wrap">
+  <p class="eyebrow">Expérience</p>
+  <h2>Parcours professionnel.</h2>
+  <div class="tl" id="tl"><span class="line"></span>
+    {jobs.map(j => <article class="job"><span class="dot"></span><p class="per">{j.p}</p><h3>{j.t}</h3><p class="org">{j.o}</p>{j.l.length > 0 && <ul>{j.l.map(x => <li>{x}</li>)}</ul>}</article>)}
+  </div>
+</div></section>
+
+<section id="competences"><div class="wrap">
+  <p class="eyebrow">Compétences</p>
+  <h2>Outils et technologies.</h2>
+  <div class="skills">{skills.map(([t, v]) => <div class="sk"><h3>{t}</h3><p>{v}</p></div>)}</div>
+  <div class="two">
+    <div><p class="eyebrow">Formation</p>
+      <div class="edu"><h3>Licence professionnelle, Système informatique et logiciel (BAC+3)</h3><p>École Supérieure Sainte Félicité, Houédonou. Attestation de réussite du 19 juillet 2023.</p></div>
+      <div class="edu"><h3>BAC D</h3><p>Lycée Sainte Félicité, Godomey, 2020.</p></div></div>
+    <div><p class="eyebrow">Langues</p>
+      <div class="edu"><h3>Français, anglais, minan, fon</h3></div></div>
+  </div>
+</div></section>
+
+<section class="final" id="contact">
+  <p class="eyebrow">Contact</p>
+  <h2>Un projet mobile ou web à lancer ?</h2>
+  <ul class="contact c2"><li><span>Email</span>prudefridel@gmail.com</li><li><span>Téléphone</span>(229) 01 62 00 20 82</li><li><span>Adresse</span>Godomey, Abomey-Calavi, Bénin</li></ul>
+  <div class="cta"><a class="btn primary" href="mailto:prudefridel@gmail.com">Écrire par e-mail</a><a class="btn" href="tel:+2290162002082">Appeler</a><a class="btn" href="/CV_AKAKPOVI_Prude_Fridel.pdf" download>Télécharger le CV</a></div>
+</section>
+</Base>
