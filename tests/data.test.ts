@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { jobs, projects, skills } from '../src/data/projects';
 
 describe('données du portfolio', () => {
-  it('contient les deux projets du CV', () => {
-    expect(projects.map((p) => p.id)).toHaveLength(2);
+  it('contient tous les projets présentés', () => {
+    expect(projects.map((p) => p.id)).toHaveLength(8);
+  });
+  it('a un identifiant unique par projet', () => {
+    expect(new Set(projects.map((p) => p.id)).size).toBe(projects.length);
   });
   it('liste les quatre postes du CV', () => {
     expect(jobs).toHaveLength(4);

@@ -8,6 +8,25 @@ const $$ = <T extends Element>(s: string, r: ParentNode = document) => [...r.que
 
 ScrollTrigger.create({ start: 40, onUpdate: s => $('#nav')?.classList.toggle('stuck', s.scroll() > 40) });
 
+// ---- navbar : l'onglet de la section (ou de la page) où l'on se trouve reste surligné
+const links = $$<HTMLAnchorElement>('.links a');
+const pageLink = links.find(a => a.hasAttribute('aria-current'));
+const spy: [string, string][] = [['#apercu', '/realisations'], ['#experience', '/#experience'], ['#competences', '/#competences'], ['#contact', '/#contact']];
+const markCurrent = () => {
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  let href = pageLink?.getAttribute('href') ?? '';
+  for (const [id, target] of spy) {
+    const el = $(id);
+    if (el && (el.getBoundingClientRect().top <= innerHeight * 0.4 || (atEnd && id === '#contact'))) href = target;
+  }
+  links.forEach(a => {
+    if (a.getAttribute('href') === href) a.setAttribute('aria-current', a === pageLink ? 'page' : 'location');
+    else a.removeAttribute('aria-current');
+  });
+};
+addEventListener('scroll', markCurrent, { passive: true });
+markCurrent();
+
 // ---- hero (accueil) : titre mot par mot, carte inclinée en 3D, pastilles, halos, marquee, étapes
 const title = $('#title');
 if (title) {

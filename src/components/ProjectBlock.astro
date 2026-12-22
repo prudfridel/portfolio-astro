@@ -15,9 +15,9 @@ const cls = p.scene.facts ? 'facts' : p.scene.laptop ? 'has-laptop' : 'only-phon
       {p.link && <a class="plink" href={p.link.href} target="_blank" rel="noopener">{p.link.label} →</a>}
     </div>
     <div class={`scene tone-${p.tone} ${cls}`}>
-      {p.scene.facts && <div class="proj-card sm"><div class="proj-top"><div><small>PROJET · SEUL</small><h3>{p.n}</h3></div><span class="status done">En production</span></div><div class="rows">{p.scene.facts.map(([a, b]) => <div><span>{a}</span><span>{b}</span></div>)}</div></div>}
+      {p.scene.facts && <div class="proj-card sm"><div class="proj-top"><div><small>{p.team ? 'PROJET D’ÉQUIPE' : 'PROJET'}</small><h3>{p.n}</h3></div><span class="status done">{p.status}</span></div><div class="rows">{p.scene.facts.map(([a, b]) => <div><span>{a}</span><span>{b}</span></div>)}</div></div>}
       {p.scene.laptop && <div class="laptop"><div class="lid"><span class="cam"></span><img src={`/shots/${p.scene.laptop}.webp`} alt={`${p.n} sur ordinateur portable`} loading="lazy" width="1200" height="750" /></div><div class="base"><b class="keys"></b><i></i></div></div>}
-      {phones.map((s, k) => <div class={`phone ph${k}`}><div class="pbody"><img src={`/shots/${s}.webp`} alt={`${p.n}, écran ${k + 1}`} loading="lazy" width="390" height="844" /></div></div>)}
+      {phones.map((ph, k) => <div class={`phone ${ph.model} ph${k}`}><div class="pbody"><div class="screen"><div class={`sbar ${ph.bar ? 'on-color' : ''}`} style={ph.bar ? `background:${ph.bar}` : undefined} aria-hidden="true"><span>9:41</span><i></i></div><img src={`/shots/${ph.shot}.webp`} alt={`${p.n}, écran ${k + 1}`} loading="lazy" width="722" height="1452" /></div><span class="cutout" aria-hidden="true"></span></div></div>)}
     </div>
   </div>
 </article>
